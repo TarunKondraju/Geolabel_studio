@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GeoLabel Studio</title>
+<style>
+:root{--bg:#0E1626;--panel:#16213A;--panel2:#1C2A48;--line:#2A3B5E;--ink:#E8EEF8;--mute:#8FA0BF;--acc:#F0A15E;--ok:#4CC38A}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1.4 Inter,"Segoe UI",Arial,sans-serif;overflow:hidden}
+button,select,input{font:inherit;color:var(--ink)}
+#app{display:grid;grid-template-rows:52px 1fr;height:100%}
+header{display:flex;align-items:center;gap:14px;padding:0 16px;background:#0A111F;border-bottom:1px solid var(--line)}
+header h1{font-size:17px;margin:0;letter-spacing:.3px}header h1 span{color:var(--acc)}
+header .sp{flex:1}
+.btn{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer}
+.btn:hover{border-color:var(--acc)}.btn.pri{background:var(--acc);color:#1B1206;border-color:var(--acc);font-weight:600}
+select{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+main{display:grid;grid-template-columns:230px 1fr 290px;min-height:0}
+aside{background:var(--panel);overflow:auto;padding:12px;min-height:0}
+#left{border-right:1px solid var(--line)}#right{border-left:1px solid var(--line)}
+#list{display:flex;flex-direction:column;gap:4px;margin-top:8px}
+.it{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:7px;cursor:pointer;border:1px solid transparent}
+.it:hover{background:var(--panel2)}.it.cur{background:var(--panel2);border-color:var(--acc)}
+.dot{width:10px;height:10px;border-radius:50%;background:#44506B;flex:none}.dot.done{background:var(--ok)}.dot.part{background:var(--acc)}
+.sw{width:12px;height:12px;border-radius:3px;flex:none}
+#center{display:flex;flex-direction:column;min-height:0;padding:12px;gap:10px}
+#bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#bar .t{font-size:18px;font-weight:600}#bar .m{color:var(--mute)}
+#grid{flex:1;display:grid;gap:10px;min-height:0;align-content:center}
+.pn{align-self:center;position:relative;background:#050A14;border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;min-height:0}
+.pn .cap{position:absolute;left:8px;top:8px;z-index:5;background:rgba(5,10,20,.78);padding:2px 9px;border-radius:999px;font-size:12px;color:var(--ink)}
+.vp{flex:none;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;cursor:crosshair}
+.st{position:relative;transform-origin:0 0}
+.st img{display:block;user-select:none;-webkit-user-drag:none;image-rendering:auto}
+.mk{position:absolute;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #000;transform:translate(-50%,-50%);pointer-events:none}
+.mk.sel{box-shadow:0 0 0 3px #4DD0FF,0 0 0 4px #000}
+.ctr{position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-5px 0 0 -5px;border-radius:50%;background:#FFE14D;border:1.5px solid #000;pointer-events:none}
+.bx{position:absolute;border:2px solid;pointer-events:none}
+#rb{position:absolute;border:1.5px dashed var(--acc);background:rgba(240,161,94,.12);display:none;pointer-events:none}
+.cls{display:flex;flex-direction:column;gap:7px;margin:8px 0 14px}
+.cb{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:9px;background:var(--panel2);border:1px solid var(--line);cursor:pointer}
+.cb:hover{border-color:var(--acc)}.cb.on{border-color:var(--acc);background:#26385F}
+.cb kbd{margin-left:auto;background:#0A111F;border:1px solid var(--line);border-radius:5px;padding:0 7px;font-size:12px;color:var(--mute)}
+h4{margin:14px 0 6px;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--mute)}
+.prog{height:8px;background:#0A111F;border-radius:99px;overflow:hidden}.prog i{display:block;height:100%;background:var(--ok);width:0}
+.row{display:flex;justify-content:space-between;color:var(--mute);margin:3px 0}
+.row b{color:var(--ink)}
+input[type=text],textarea{width:100%;background:#0A111F;border:1px solid var(--line);border-radius:8px;padding:7px 9px}
+.hint{color:var(--mute);font-size:12px;line-height:1.5}
+#drop{position:fixed;inset:0;background:rgba(14,22,38,.92);display:none;align-items:center;justify-content:center;font-size:26px;z-index:50;border:3px dashed var(--acc)}
+</style></head><body>
+<div id="app">
+<header><h1>GeoLabel <span>Studio</span></h1>
+<select id="proj"></select>
+<button class="btn" id="bOpen">Open project files</button>
+<span class="sp"></span>
+<select id="mode" title="Labelling mode"><option value="item">Mode: label whole item</option><option value="objects">Mode: label objects (drag box)</option><option value="boxes">Mode: draw boxes</option></select>
+<button class="btn" id="bUndo">Undo</button><button class="btn" id="bImp">Import labels</button><button class="btn pri" id="bExp">Export CSV</button><button class="btn" id="bJson">Export JSON</button>
+<input type="file" id="fImp" hidden accept=".csv"><input type="file" id="fOpen" hidden multiple></header>
+<main>
+<aside id="left"><input type="text" id="q" placeholder="Search id"><select id="flt" style="width:100%;margin-top:8px"><option value="all">All items</option><option value="todo">Unlabelled</option><option value="done">Labelled</option></select><div id="list"></div></aside>
+<section id="center"><div id="bar"><span class="t" id="ttl"></span><span class="m" id="sub"></span><span style="flex:1"></span><label class="m"><input type="checkbox" id="cDot" checked> centre marker</label><button class="btn" id="bPrev">Prev</button><button class="btn" id="bNext">Next</button></div><div id="grid"></div></section>
+<aside id="right"><h4>Classes</h4><div class="cls" id="cls"></div>
+<h4>Progress</h4><div class="prog"><i id="pg"></i></div><div class="row"><span>Labelled</span><b id="pgt">0</b></div><div id="cnt"></div>
+<h4>Note</h4><input type="text" id="note" placeholder="Optional note for this item">
+<h4>Keys</h4><div class="hint">Class keys assign. Enter or arrows move between items. Wheel zooms all panels together; hold Space and drag to pan. In object mode drag a box to select buildings, click to toggle, A selects all, Esc clears. In draw mode drag to add a box in the active class, Delete removes the last.</div></aside>
+</main></div>
+<div id="drop">Drop a project .json and its images</div>
+<script>
+const $=id=>document.getElementById(id);
+let P=null,KEY='',L={},N={},BX={},ci=0,sel=new Set(),cur=null,Z={z:1,x:0,y:0},files={},hist=[],space=false;
+const PROJECTS=[['projects/demo_item.json','Demo: before/after, grade each item'],['projects/demo_objects.json','Demo: label objects by drag box']];
+PROJECTS.forEach(p=>{const o=document.createElement('option');o.value=p[0];o.textContent=p[1];$('proj').appendChild(o)});
+function src(s){return files[s.split('/').pop()]||s}
+function cls(k){return P.classes.find(c=>String(c.k)===String(k))}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({L,N,BX}))}catch(e){}}
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');L=d.L||{};N=d.N||{};BX=d.BX||{}}catch(e){L={};N={};BX={}}}
+async function openProject(url){let j;try{j=await (await fetch(url)).json()}catch(e){alert('Could not load '+url+'. Serve this folder over http or use Open project files.');return}setProject(j,url)}
+function setProject(j,id){P=j;KEY='geolabel:'+(j.id||id);load();if(j.prelabels&&!Object.keys(L).length&&!Object.keys(BX).length){L=Object.assign({},j.prelabels)}ci=0;$('mode').value=j.mode||'item';cur=P.classes[0].k;build()}
+function mode(){return $('mode').value}
+function itemDone(it){const m=mode();if(m==='objects'){const n=it.objects.length,g=it.objects.filter(o=>L[o.id]!==undefined).length;return g===0?'':(g===n?'done':'part')}if(m==='boxes')return (BX[it.id]||[]).length?'done':'';return L[it.id]!==undefined?'done':''}
+function build(){$('cls').innerHTML='';P.classes.forEach(c=>{const d=document.createElement('div');d.className='cb';d.dataset.k=c.k;d.innerHTML='<span class="sw" style="background:'+c.color+'"></span>'+c.name+'<kbd>'+c.key+'</kbd>';d.onclick=()=>{cur=c.k;if(mode()==='objects'&&sel.size)assign(c.k);else if(mode()==='item')assignItem(c.k);renderCls()};$('cls').appendChild(d)});renderList();show()}
+function renderCls(){document.querySelectorAll('.cb').forEach(e=>e.classList.toggle('on',String(e.dataset.k)===String(cur)))}
+function renderList(){const q=$('q').value.toLowerCase(),f=$('flt').value;$('list').innerHTML='';P.items.forEach((it,k)=>{if(q&&!it.id.toLowerCase().includes(q))return;const s=itemDone(it);if(f==='todo'&&s==='done')return;if(f==='done'&&s!=='done')return;const d=document.createElement('div');d.className='it'+(k===ci?' cur':'');const c=mode()==='item'&&L[it.id]!==undefined?cls(L[it.id]):null;d.innerHTML='<span class="dot '+s+'"></span>'+(c?'<span class="sw" style="background:'+c.color+'"></span>':'')+'<span>'+it.id+'</span>';d.onclick=()=>{ci=k;sel=new Set();show()};$('list').appendChild(d)})}
+function show(){const it=P.items[ci];sel=new Set();Z={z:1,x:0,y:0};const g=$('grid');g.innerHTML='';const n=it.images.length;g.style.gridTemplateColumns='repeat('+Math.min(n,3)+',1fr)';
+ it.images.forEach((im,k)=>{const p=document.createElement('div');p.className='pn';p.innerHTML='<div class="cap">'+im.label+'</div><div class="vp"><div class="st"><img src="'+src(im.src)+'" draggable="false"><div class="lay"></div><div class="ctr"></div></div></div>';g.appendChild(p);const img=p.querySelector('img');img.onload=()=>fit(p)});
+ $('ttl').textContent=it.id;$('sub').textContent=(it.meta||'')+'  '+(ci+1)+' / '+P.items.length;$('note').value=N[it.id]||'';wire();render()}
+function fit(p){const vp=p.querySelector('.vp'),st=p.querySelector('.st'),img=p.querySelector('img');const s=Math.min((p.clientWidth-2)/img.naturalWidth,($('grid').clientHeight-4)/img.naturalHeight);img.style.width=img.naturalWidth*s+'px';img.style.height=img.naturalHeight*s+'px';render()}
+function applyZ(){document.querySelectorAll('.st').forEach(s=>s.style.transform='translate('+Z.x+'px,'+Z.y+'px) scale('+Z.z+')')}
+function render(){applyZ();const it=P.items[ci],m=mode();document.querySelectorAll('.pn').forEach(p=>{const lay=p.querySelector('.lay');lay.innerHTML='';p.querySelector('.ctr').style.display=($('cDot').checked&&m==='item')?'block':'none';const sc=1/Z.z;
+ if(m==='objects'){it.objects.forEach(o=>{const c=cls(L[o.id]);const e=document.createElement('div');e.className='mk'+(sel.has(o.id)?' sel':'');e.style.cssText='left:'+o.x*100+'%;top:'+o.y*100+'%;width:'+16*sc+'px;height:'+16*sc+'px;border-width:'+2*sc+'px;background:'+(c?c.color:'rgba(255,255,255,.15)');lay.appendChild(e)})}
+ if(m==='boxes'){(BX[it.id]||[]).forEach(b=>{const c=cls(b.k),e=document.createElement('div');e.className='bx';e.style.cssText='left:'+b.x0*100+'%;top:'+b.y0*100+'%;width:'+(b.x1-b.x0)*100+'%;height:'+(b.y1-b.y0)*100+'%;border-color:'+(c?c.color:'#fff')+';border-width:'+2*sc+'px';lay.appendChild(e)})}});
+ const st=stats();$('pg').style.width=100*st.done/Math.max(st.total,1)+'%';$('pgt').textContent=st.done+' of '+st.total;$('cnt').innerHTML=P.classes.map(c=>'<div class="row"><span><span class="sw" style="background:'+c.color+';display:inline-block;margin-right:6px"></span>'+c.name+'</span><b>'+(st.c[c.k]||0)+'</b></div>').join('');renderCls();renderList()}
+function stats(){const m=mode(),c={};let total=0,done=0;if(m==='objects'){P.items.forEach(it=>it.objects.forEach(o=>{total++;if(L[o.id]!==undefined){done++;c[L[o.id]]=(c[L[o.id]]||0)+1}}))}else if(m==='boxes'){P.items.forEach(it=>{total++;const b=BX[it.id]||[];if(b.length)done++;b.forEach(x=>c[x.k]=(c[x.k]||0)+1)})}else{P.items.forEach(it=>{total++;if(L[it.id]!==undefined){done++;c[L[it.id]]=(c[L[it.id]]||0)+1}})}return{total,done,c}}
+function push(){hist.push(JSON.stringify({L,BX}));if(hist.length>200)hist.shift()}
+function assign(k){push();sel.forEach(id=>L[id]=k);sel=new Set();save();render()}
+function assignItem(k){push();L[P.items[ci].id]=k;save();render();if(ci<P.items.length-1){ci++;show()}}
+function wire(){const pns=[...document.querySelectorAll('.pn')];let drag=null,pan=null;
+ pns.forEach(p=>{const vp=p.querySelector('.vp'),st=p.querySelector('.st');
+  vp.addEventListener('wheel',e=>{e.preventDefault();const r=vp.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top,z0=Z.z,z1=Math.max(1,Math.min(12,z0*(e.deltaY<0?1.2:1/1.2)));Z.x=mx-(mx-Z.x)*z1/z0;Z.y=my-(my-Z.y)*z1/z0;Z.z=z1;if(z1===1){Z.x=0;Z.y=0}render()},{passive:false});
+  vp.addEventListener('mousedown',e=>{e.preventDefault();const m=mode();if(space||e.button===1||m==='item'&&Z.z>1){pan={x:e.clientX,y:e.clientY,zx:Z.x,zy:Z.y};return}const r=st.getBoundingClientRect();drag={p:p,st:st,x0:(e.clientX-r.left)/r.width,y0:(e.clientY-r.top)/r.height,x1:0,y1:0,add:e.shiftKey,moved:false,cx:e.clientX,cy:e.clientY};drag.x1=drag.x0;drag.y1=drag.y0});
+ });
+ window.onmousemove=e=>{if(pan){Z.x=pan.zx+e.clientX-pan.x;Z.y=pan.zy+e.clientY-pan.y;applyZ();return}if(!drag)return;const r=drag.st.getBoundingClientRect();drag.x1=(e.clientX-r.left)/r.width;drag.y1=(e.clientY-r.top)/r.height;if(Math.hypot(e.clientX-drag.cx,e.clientY-drag.cy)>5)drag.moved=true;
+  document.querySelectorAll('#rb').forEach(x=>x.remove());if(drag.moved&&mode()!=='item'){const vp=drag.p.querySelector('.vp'),rb=document.createElement('div');rb.id='rb';const a=vp.getBoundingClientRect();const sr=drag.st.getBoundingClientRect();const L0=Math.min(drag.x0,drag.x1)*sr.width+sr.left-a.left,T0=Math.min(drag.y0,drag.y1)*sr.height+sr.top-a.top;rb.style.cssText='display:block;left:'+L0+'px;top:'+T0+'px;width:'+Math.abs(drag.x1-drag.x0)*sr.width+'px;height:'+Math.abs(drag.y1-drag.y0)*sr.height+'px';vp.appendChild(rb)}};
+ window.onmouseup=e=>{if(pan){pan=null;return}if(!drag)return;const d=drag;drag=null;document.querySelectorAll('#rb').forEach(x=>x.remove());const it=P.items[ci],m=mode();const x0=Math.min(d.x0,d.x1),x1=Math.max(d.x0,d.x1),y0=Math.min(d.y0,d.y1),y1=Math.max(d.y0,d.y1);
+  if(m==='objects'){if(!d.add)sel=new Set();if(d.moved){it.objects.forEach(o=>{if(o.x>=x0&&o.x<=x1&&o.y>=y0&&o.y<=y1)sel.add(o.id)})}else{let best=null,bd=0.03/Z.z+0.01;it.objects.forEach(o=>{const dd=Math.hypot(o.x-d.x0,o.y-d.y0);if(dd<bd){bd=dd;best=o}});if(best){if(sel.has(best.id)&&d.add)sel.delete(best.id);else sel.add(best.id)}}render()}
+  else if(m==='boxes'&&d.moved){push();(BX[it.id]=BX[it.id]||[]).push({k:cur,x0:+x0.toFixed(4),y0:+y0.toFixed(4),x1:+x1.toFixed(4),y1:+y1.toFixed(4)});save();render()}};
+}
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.code==='Space'){space=true;e.preventDefault();return}const k=e.key;const c=P.classes.find(c=>c.key===k);
+ if(c){cur=c.k;if(mode()==='objects'){if(sel.size)assign(c.k)}else if(mode()==='item')assignItem(c.k);renderCls();return}
+ if(k==='Enter'||k==='ArrowRight'){if(ci<P.items.length-1){ci++;show()}}else if(k==='ArrowLeft'){if(ci>0){ci--;show()}}
+ else if(k==='a'||k==='A'){if(mode()==='objects'){P.items[ci].objects.forEach(o=>sel.add(o.id));render()}}else if(k==='Escape'){sel=new Set();render()}
+ else if((k==='Delete'||k==='Backspace')&&mode()==='boxes'){const b=BX[P.items[ci].id];if(b&&b.length){push();b.pop();save();render()}}
+ else if((k==='z'||k==='Z')&&(e.ctrlKey||e.metaKey))undo()});
+document.addEventListener('keyup',e=>{if(e.code==='Space')space=false});
+function undo(){const s=hist.pop();if(!s)return;const d=JSON.parse(s);L=d.L;BX=d.BX;save();render()}
+$('bUndo').onclick=undo;$('bPrev').onclick=()=>{if(ci>0){ci--;show()}};$('bNext').onclick=()=>{if(ci<P.items.length-1){ci++;show()}};
+$('q').oninput=renderList;$('flt').onchange=renderList;$('cDot').onchange=render;$('mode').onchange=()=>{show()};
+$('note').oninput=()=>{N[P.items[ci].id]=$('note').value;save()};
+$('proj').onchange=()=>openProject($('proj').value);
+function csv(){const m=mode(),rows=[];if(m==='objects'){rows.push('item,object,class,class_name');P.items.forEach(it=>it.objects.forEach(o=>{if(L[o.id]!==undefined)rows.push([it.id,o.id,L[o.id],(cls(L[o.id])||{}).name].join(','))}))}else if(m==='boxes'){rows.push('item,class,class_name,x0,y0,x1,y1');P.items.forEach(it=>(BX[it.id]||[]).forEach(b=>rows.push([it.id,b.k,(cls(b.k)||{}).name,b.x0,b.y0,b.x1,b.y1].join(','))))}else{rows.push('item,class,class_name,note');P.items.forEach(it=>{if(L[it.id]!==undefined)rows.push([it.id,L[it.id],(cls(L[it.id])||{}).name,'"'+(N[it.id]||'').replace(/"/g,'""')+'"'].join(','))})}return rows.join('\n')}
+function dl(name,txt,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;a.click()}
+$('bExp').onclick=()=>dl((P.id||'labels')+'_labels.csv',csv(),'text/csv');$('bJson').onclick=()=>dl((P.id||'labels')+'_labels.json',JSON.stringify({project:P.id,mode:mode(),labels:L,boxes:BX,notes:N},null,1),'application/json');
+$('bImp').onclick=()=>$('fImp').click();$('fImp').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{const r=t.split(/\r?\n/);const h=r.shift().split(',');push();r.forEach(l=>{const c=l.split(',');if(h[0]==='item'&&h[1]==='object')L[c[1]]=c[2];else if(h[0]==='item'&&h[1]==='class'&&h[2]==='class_name')L[c[0]]=c[1]});save();render()})};
+$('bOpen').onclick=()=>$('fOpen').click();$('fOpen').onchange=async e=>{await ingest([...e.target.files])};
+async function ingest(fs){let j=null;for(const f of fs){if(/\.json$/i.test(f.name))j=JSON.parse(await f.text());else files[f.name]=URL.createObjectURL(f)}if(j)setProject(j,j.id||'local')}
+window.addEventListener('dragover',e=>{e.preventDefault();$('drop').style.display='flex'});window.addEventListener('dragleave',e=>{if(e.target===$('drop'))$('drop').style.display='none'});window.addEventListener('drop',async e=>{e.preventDefault();$('drop').style.display='none';await ingest([...e.dataTransfer.files])});
+window.addEventListener('resize',()=>document.querySelectorAll('.pn').forEach(fit));
+const q=new URLSearchParams(location.search);const start=q.get('p');if(start){$('proj').value=PROJECTS.find(p=>p[0].includes(start))[0]}
+openProject($('proj').value).then(()=>{if(q.get('mode')){$('mode').value=q.get('mode')}if(q.get('ci')){ci=+q.get('ci')}show();if(q.get('sel')==='all'){P.items[ci].objects.slice(0,P.items[ci].objects.length>>1).forEach(o=>sel.add(o.id));render()}if(q.get('z')){Z={z:+q.get('z'),x:-(+q.get('zx')||0),y:-(+q.get('zy')||0)};applyZ();render()}});
+</script></body></html>

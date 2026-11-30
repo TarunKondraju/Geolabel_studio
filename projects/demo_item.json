@@ -1,0 +1,200 @@
+{
+ "id": "demo_item",
+ "mode": "item",
+ "classes": [
+  {
+   "k": 0,
+   "name": "No damage",
+   "color": "#2e9d62",
+   "key": "0"
+  },
+  {
+   "k": 1,
+   "name": "Damaged",
+   "color": "#e8912d",
+   "key": "1"
+  },
+  {
+   "k": 2,
+   "name": "Destroyed",
+   "color": "#d64545",
+   "key": "2"
+  },
+  {
+   "k": 9,
+   "name": "Cannot assess",
+   "color": "#8a7f72",
+   "key": "9"
+  }
+ ],
+ "items": [
+  {
+   "id": "item01",
+   "meta": "synthetic demo",
+   "images": [
+    {
+     "label": "Before",
+     "src": "data/demo_01_before.png"
+    },
+    {
+     "label": "After",
+     "src": "data/demo_01_after.png"
+    }
+   ]
+  },
+  {
+   "id": "item02",
+   "meta": "synthetic demo",
+   "images": [
+    {
+     "label": "Before",
+     "src": "data/demo_02_before.png"
+    },
+    {
+     "label": "After",
+     "src": "data/demo_02_after.png"
+    }
+   ]
+  },
+  {
+   "id": "item03",
+   "meta": "synthetic demo",
+   "images": [
+    {
+     "label": "Before",
+     "src": "data/demo_03_before.png"
+    },
+    {
+     "label": "After",
+     "src": "data/demo_03_after.png"
+    }
+   ]
+  },
+  {
+   "id": "item04",
+   "meta": "synthetic demo",
+   "images": [
+    {
+     "label": "Before",
+     "src": "data/demo_04_before.png"
+    },
+    {
+     "label": "After",
+     "src": "data/demo_04_after.png"
+    }
+   ]
+  },
+  {
+   "id": "item05",
+   "meta": "synthetic demo",
+   "images": [
+    {
+     "label": "Before",
+     "src": "data/demo_05_before.png"
+    },
+    {
+     "label": "After",
+     "src": "data/demo_05_after.png"
+    }
+   ]
+  },
+  {
+   "id": "item06",
+   "meta": "synthetic demo",
+   "images": [
+    {
+     "label": "Before",
+     "src": "data/demo_06_before.png"
+    },
+    {
+     "label": "After",
+     "src": "data/demo_06_after.png"
+    }
+   ]
+  },
+  {
+   "id": "item07",
+   "meta": "synthetic demo",
+   "images": [
+    {
+     "label": "Before",
+     "src": "data/demo_07_before.png"
+    },
+    {
+     "label": "After",
+     "src": "data/demo_07_after.png"
+    }
+   ]
+  },
+  {
+   "id": "item08",
+   "meta": "synthetic demo",
+   "images": [
+    {
+     "label": "Before",
+     "src": "data/demo_08_before.png"
+    },
+    {
+     "label": "After",
+     "src": "data/demo_08_after.png"
+    }
+   ]
+  },
+  {
+   "id": "item09",
+   "meta": "synthetic demo",
+   "images": [
+    {
+     "label": "Before",
+     "src": "data/demo_09_before.png"
+    },
+    {
+     "label": "After",
+     "src": "data/demo_09_after.png"
+    }
+   ]
+  },
+  {
+   "id": "item10",
+   "meta": "synthetic demo",
+   "images": [
+    {
+     "label": "Before",
+     "src": "data/demo_10_before.png"
+    },
+    {
+     "label": "After",
+     "src": "data/demo_10_after.png"
+    }
+   ]
+  },
+  {
+   "id": "item11",
+   "meta": "synthetic demo",
+   "images": [
+    {
+     "label": "Before",
+     "src": "data/demo_11_before.png"
+    },
+    {
+     "label": "After",
+     "src": "data/demo_11_after.png"
+    }
+   ]
+  },
+  {
+   "id": "item12",
+   "meta": "synthetic demo",
+   "images": [
+    {
+     "label": "Before",
+     "src": "data/demo_12_before.png"
+    },
+    {
+     "label": "After",
+     "src": "data/demo_12_after.png"
+    }
+   ]
+  }
+ ]
+}
