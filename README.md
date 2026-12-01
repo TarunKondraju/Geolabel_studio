@@ -47,6 +47,10 @@ Or open `index.html` and use *Open project files* (or drag a manifest plus its i
 - Objects mode: `item,object,class,class_name`
 - Boxes mode: `item,class,class_name,x0,y0,x1,y1` (fractions)
 
+## Citation
+
+See `CITATION.cff` (GitHub's "Cite this repository" button). The application is described in: Kondraju, T.T. Open-data Geo-AI for building-damage mapping of three Himalayan glacier and rock-ice flood cascades in Nepal, 2025 to 2026 (in preparation).
+
 ## Licence
 
 MIT. Imagery you label is subject to its own licence; this repository ships only synthetic demo images.

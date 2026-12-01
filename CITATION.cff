@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use GeoLabel Studio, please cite it as below and the associated article when published."
+title: "GeoLabel Studio: a single-file browser application for multi-panel image labelling"
+type: software
+version: 1.0.0
+date-released: "2026-12-01"
+license: MIT
+repository-code: "https://github.com/TarunKondraju/Geolabel_studio"
+authors:
+  - family-names: Kondraju
+    given-names: Tarun Teja
+    affiliation: "ICAR-Indian Agricultural Research Institute (IARI), New Delhi, India"
+keywords:
+  - image labelling
+  - remote sensing
+  - building damage
+  - flood
+preferred-citation:
+  type: article
+  title: "Open-data Geo-AI for building-damage mapping of three Himalayan glacier and rock-ice flood cascades in Nepal, 2025 to 2026"
+  authors:
+    - family-names: Kondraju
+      given-names: Tarun Teja
+  journal: "Discover Earth Observation"
+  status: in-preparation
+  year: 2026
