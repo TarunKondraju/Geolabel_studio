@@ -1,0 +1,66 @@
+{
+ "id": "demo_paint",
+ "mode": "paint",
+ "classes": [
+  {
+   "k": 0,
+   "name": "Building",
+   "color": "#ff00ff",
+   "key": "1"
+  },
+  {
+   "k": 1,
+   "name": "Debris",
+   "color": "#0066ff",
+   "key": "2"
+  },
+  {
+   "k": 2,
+   "name": "Vegetation",
+   "color": "#00e5ff",
+   "key": "3"
+  }
+ ],
+ "items": [
+  {
+   "id": "item01",
+   "meta": "synthetic demo",
+   "images": [
+    {
+     "label": "Image",
+     "src": "data/demo_01_after.png"
+    }
+   ]
+  },
+  {
+   "id": "item02",
+   "meta": "synthetic demo",
+   "images": [
+    {
+     "label": "Image",
+     "src": "data/demo_02_after.png"
+    }
+   ]
+  },
+  {
+   "id": "item03",
+   "meta": "synthetic demo",
+   "images": [
+    {
+     "label": "Image",
+     "src": "data/demo_03_after.png"
+    }
+   ]
+  },
+  {
+   "id": "item04",
+   "meta": "synthetic demo",
+   "images": [
+    {
+     "label": "Image",
+     "src": "data/demo_04_after.png"
+    }
+   ]
+  }
+ ]
+}
