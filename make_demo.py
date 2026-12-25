@@ -32,3 +32,19 @@ for c in range(1, 5):
     a.save('data/cell%d_before.png' % c); b.save('data/cell%d_after.png' % c)
     cells.append({'id': 'cell%d' % c, 'meta': 'synthetic demo', 'images': [{'label': 'Before', 'src': 'data/cell%d_before.png' % c}, {'label': 'After', 'src': 'data/cell%d_after.png' % c}], 'objects': objs})
 json.dump({'id': 'demo_objects', 'mode': 'objects', 'classes': ocls, 'items': cells}, open('projects/demo_objects.json', 'w'), indent=1)
+
+# outlines demo: tree crowns on bare soil, some already outlined and some left to mark
+r = np.random.default_rng(11)
+img = Image.fromarray((np.array([176, 148, 118]) + r.normal(0, 7, (900, 900, 1))).clip(0, 255).astype('uint8')); d = ImageDraw.Draw(img); outl = []
+for i, (cx, cy) in enumerate((x, y) for y in range(120, 900, 165) for x in range(120, 900, 165)):
+    rad = int(r.integers(14, 58))
+    d.ellipse((cx - rad + 12, cy - rad + 10, cx + rad + 12, cy + rad + 10), fill=(112, 96, 82))       # shadow
+    d.ellipse((cx - rad, cy - rad, cx + rad, cy + rad), fill=(78, 112, 58))
+    for _ in range(rad * 3):
+        a, q = r.uniform(0, 6.283), rad * r.uniform(0, 0.95); px, py = cx + q * np.cos(a), cy + q * np.sin(a)
+        d.ellipse((px - 4, py - 4, px + 4, py + 4), fill=(int(r.integers(60, 120)), int(r.integers(95, 140)), 55))
+    if i % 3:
+        outl.append({'id': 't%d' % i, 'k': 0, 'pts': [[round(float(cx + rad * np.cos(a)) / 900, 4), round(float(cy + rad * np.sin(a)) / 900, 4)] for a in np.linspace(0, 6.283, 16, endpoint=False)]})
+img.save('data/demo_trees.png')
+tcls = [{'k': k, 'name': n, 'color': c, 'key': str(k + 1)} for k, (n, c) in enumerate((('Tree', '#ffe600'), ('Flowering tree', '#ff2fd0'), ('Small tree', '#00e5ff'), ('Something else', '#ff5a36'), ('Bund / grass ring', '#ffffff')))]
+json.dump({'id': 'demo_outlines', 'mode': 'outlines', 'gsd': 0.02, 'classes': tcls, 'items': [{'id': 'orchard', 'meta': 'synthetic demo', 'images': [{'label': 'Orthomosaic', 'src': 'data/demo_trees.png'}], 'outlines': outl}]}, open('projects/demo_outlines.json', 'w'), indent=1)
