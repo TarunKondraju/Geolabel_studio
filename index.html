@@ -49,25 +49,53 @@ input[type=text],textarea{width:100%;background:#0A111F;border:1px solid var(--l
 @media(max-width:1100px){main{grid-template-columns:100px minmax(0,1fr) 190px}aside{padding:8px}header{gap:6px;padding:0 6px;overflow-x:auto}header select{max-width:170px}header .btn{white-space:nowrap}}
 .ol{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 #tools{display:none;flex-wrap:wrap;gap:6px}#tools .btn{padding:5px 9px}#tools .btn.on{border-color:var(--acc);background:#26385F}
+.ov{position:fixed;inset:0;background:rgba(5,10,20,.88);display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:24px;z-index:40}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;width:640px;max-width:100%;margin:auto}
+.box h2{margin:0 0 4px;font-size:22px}.box label.f{display:block;margin:14px 0 5px;font-weight:600}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.card{display:block;text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:11px 13px;cursor:pointer}
+.card:hover,.card.on{border-color:var(--acc)}.card.on{background:#26385F}.card b{display:block}.card span{color:var(--mute);font-size:13px}
+.crow{display:flex;gap:8px;margin-bottom:6px}.crow input[type=color]{width:44px;height:36px;padding:2px;background:#0A111F;border:1px solid var(--line);border-radius:8px}
+header{overflow-x:auto}header .btn{white-space:nowrap}header select{min-width:0;max-width:210px}@media(max-width:1350px){header{gap:8px}header .btn{padding:6px 8px}header select{max-width:160px}}
+#how{background:var(--panel2);border-left:3px solid var(--acc);border-radius:8px;padding:7px 11px}
 #drop{position:fixed;inset:0;background:rgba(14,22,38,.92);display:none;align-items:center;justify-content:center;font-size:26px;z-index:50;border:3px dashed var(--acc)}
 </style></head><body>
 <div id="app">
 <header><h1>GeoLabel <span>Studio</span></h1>
 <select id="proj"></select>
-<button class="btn" id="bOpen">Open project files</button>
+<button class="btn pri" id="bNew">Label my images</button><button class="btn" id="bOpen">Open project files</button><button class="btn" id="bHelp">Help</button>
 <span class="sp"></span>
 <select id="mode" title="Labelling mode"><option value="item">Mode: label whole item</option><option value="objects">Mode: label objects (drag box)</option><option value="boxes">Mode: draw boxes</option><option value="paint">Mode: paint classes</option><option value="points">Mode: answer points</option><option value="outlines">Mode: draw outlines</option></select>
-<button class="btn" id="bUndo">Undo</button><button class="btn" id="bImp">Import labels</button><button class="btn pri" id="bExp">Export CSV</button><button class="btn" id="bJson">Export JSON</button>
+<button class="btn" id="bUndo">Undo</button><button class="btn" id="bImp">Load backup</button><button class="btn" id="bExp">Download results (CSV)</button><button class="btn" id="bJson">Save backup</button>
 <input type="file" id="fImp" hidden accept=".csv,.json"><input type="file" id="fOpen" hidden multiple></header>
 <main>
 <aside id="left"><input type="text" id="q" placeholder="Search id"><select id="flt" style="width:100%;margin-top:8px"><option value="all">All items</option><option value="todo">Unlabelled</option><option value="done">Labelled</option></select><div id="list"></div></aside>
-<section id="center"><div id="bar"><span class="t" id="ttl"></span><span class="m" id="sub"></span><span style="flex:1"></span><label class="m"><input type="checkbox" id="cDot" checked> centre marker</label><button class="btn" id="bPrev">Prev</button><button class="btn" id="bNext">Next</button></div><div id="grid"></div></section>
+<section id="center"><div id="bar"><span class="t" id="ttl"></span><span class="m" id="sub"></span><span style="flex:1"></span><label class="m"><input type="checkbox" id="cDot" checked> centre marker</label><button class="btn" id="bPrev">Prev</button><button class="btn" id="bNext">Next</button></div><div id="how"></div><div id="grid"></div></section>
 <aside id="right"><div id="tools"><h4 style="width:100%">Tool</h4><button class="btn" data-tool="select">Select (V)</button><button class="btn" data-tool="circle">Circle (C)</button><button class="btn" data-tool="draw">Outline (N)</button><button class="btn" id="bDel">Delete (Del)</button></div><h4>Classes</h4><div class="cls" id="cls"></div>
 <h4>Progress</h4><div class="prog"><i id="pg"></i></div><div class="row"><span id="pgl">Labelled</span><b id="pgt">0</b></div><div id="cnt"></div>
 <h4>Note</h4><input type="text" id="note" placeholder="Optional note for this item">
-<h4>Keys</h4><div class="hint">Class keys assign. Enter or arrows move between items. Wheel zooms all panels together; hold Space and drag to pan. In object mode drag a box to select buildings, click to toggle, A selects all, Esc clears. In draw mode drag to add a box in the active class, Delete removes the last. In paint mode drag to paint the active class, E is the eraser, [ and ] change the brush. In points mode a class key answers the ringed point and moves on, Enter keeps the answer shown, and clicking a point redoes it. In outline mode drag a circle from a centre, or click the corners of an outline and press Enter; in Select, click an outline, press a class key to relabel it, drag a corner or press Delete. Right-drag pans.</div></aside>
+</aside>
 </main></div>
 <div id="drop">Drop a project .json and its images</div>
+<div class="ov" id="welcome"><div class="box"><h2>GeoLabel Studio</h2><p class="hint">Label satellite, drone or camera images. Your images stay on this computer.</p>
+<div class="cards" style="grid-template-columns:1fr">
+<button class="card" id="wNew"><b>Label my images</b><span>Choose images, name your classes and start.</span></button>
+<button class="card" id="wOpen"><b>Open a project file</b><span>A .json project and its images, selected together.</span></button>
+<button class="card" id="wDemo"><b>Try an example</b><span>Look around with made-up images first.</span></button></div></div></div>
+<div class="ov" id="dlg"><div class="box"><h2>Label my images</h2>
+<label class="f">1. Project name</label><input type="text" id="nName" placeholder="For example: ginger plot 1">
+<label class="f">2. What do you want to do?</label><div class="cards" id="nTask">
+<button class="card" data-m="item"><b>Sort images</b><span>Give each whole image one class.</span></button>
+<button class="card" data-m="outlines"><b>Outline objects</b><span>Draw around trees, fields or plants.</span></button>
+<button class="card" data-m="boxes"><b>Draw boxes</b><span>Box spots, lesions or buildings.</span></button>
+<button class="card" data-m="paint"><b>Paint examples</b><span>Brush pixels to train a classifier.</span></button></div>
+<label class="f">3. Your classes</label><div id="nCls"></div><button class="btn" id="nAdd">Add class</button>
+<label class="f">4. Images (JPG or PNG)</label><input type="file" id="nA" multiple accept=".jpg,.jpeg,.png,.webp">
+<label class="hint" style="display:block;margin-top:8px"><input type="checkbox" id="nPair"> Compare with a second set (before and after)</label>
+<div id="nBwrap" style="display:none"><input type="file" id="nB" multiple accept=".jpg,.jpeg,.png,.webp"><div class="hint">Pairs are matched in file-name order.</div></div>
+<div id="nGsd"><label class="f">Pixel size in metres (optional, gives areas)</label><input type="text" id="nG" placeholder="For example 0.0137"></div>
+<p id="nErr" style="color:#ff8a70;min-height:1.4em"></p>
+<div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" id="nCancel">Cancel</button><button class="btn pri" id="nStart">Start labelling</button></div></div></div>
 <script>
 const $=id=>document.getElementById(id);
 let OL={},tool='select',osel=null,draft=[],CK={},PT={},brush=4,pi=0,P=null,KEY='',L={},N={},BX={},ci=0,sel=new Set(),cur=null,Z={z:1,x:0,y:0},files={},hist=[],space=false;
@@ -84,7 +112,7 @@ function itemDone(it){const m=mode();if(m==='outlines')return OL[it.id]?'done':'
 function build(){$('cls').innerHTML='';P.classes.forEach(c=>{const d=document.createElement('div');d.className='cb';d.dataset.k=c.k;d.innerHTML='<span class="sw" style="background:'+c.color+'"></span>'+c.name+'<kbd>'+c.key+'</kbd>';d.onclick=()=>{cur=c.k;if(mode()==='outlines')relabel(c.k);else if(mode()==='points')answer(c.k);else if(mode()==='objects'&&sel.size)assign(c.k);else if(mode()==='item')assignItem(c.k);renderCls()};$('cls').appendChild(d)});renderList();show()}
 function renderCls(){document.querySelectorAll('.cb').forEach(e=>e.classList.toggle('on',String(e.dataset.k)===String(cur)))}
 function renderList(){const q=$('q').value.toLowerCase(),f=$('flt').value;$('list').innerHTML='';P.items.forEach((it,k)=>{if(q&&!it.id.toLowerCase().includes(q))return;const s=itemDone(it);if(f==='todo'&&s==='done')return;if(f==='done'&&s!=='done')return;const d=document.createElement('div');d.className='it'+(k===ci?' cur':'');const c=mode()==='item'&&L[it.id]!==undefined?cls(L[it.id]):null;d.innerHTML='<span class="dot '+s+'"></span>'+(c?'<span class="sw" style="background:'+c.color+'"></span>':'')+'<span>'+it.id+'</span>';d.onclick=()=>{ci=k;sel=new Set();show()};$('list').appendChild(d)})}
-function show(){const it=P.items[ci];sel=new Set();osel=null;draft=[];$('tools').style.display=mode()==='outlines'?'flex':'none';pi=Math.max(0,(it.objects||[]).findIndex(o=>(P.prelabels?CK:L)[o.id]===undefined));Z={z:1,x:0,y:0};const g=$('grid');g.innerHTML='';const n=it.images.length;g.style.gridTemplateColumns='repeat('+Math.min(n,3)+',1fr)';
+function show(){$('how').textContent=HOW[mode()];$('cDot').parentElement.style.display=mode()==='item'?'':'none';const it=P.items[ci];sel=new Set();osel=null;draft=[];$('tools').style.display=mode()==='outlines'?'flex':'none';pi=Math.max(0,(it.objects||[]).findIndex(o=>(P.prelabels?CK:L)[o.id]===undefined));Z={z:1,x:0,y:0};const g=$('grid');g.innerHTML='';const n=it.images.length;g.style.gridTemplateColumns='repeat('+Math.min(n,3)+',1fr)';
  it.images.forEach((im,k)=>{const p=document.createElement('div');p.className='pn';p.innerHTML='<div class="cap">'+im.label+'</div><div class="vp"><div class="st"><img src="'+src(im.src)+'" draggable="false"><div class="lay"></div><div class="ctr"></div></div></div>';g.appendChild(p);const img=p.querySelector('img');img.onload=()=>{fit(p);if(k===0)focusPoint()}});
  $('ttl').textContent=it.id;$('sub').textContent=(it.meta||'')+'  '+(ci+1)+' / '+P.items.length;$('note').value=N[it.id]||'';wire();render()}
 function fit(p){const vp=p.querySelector('.vp'),st=p.querySelector('.st'),img=p.querySelector('img');const s=Math.min((p.clientWidth-2)/img.naturalWidth,($('grid').clientHeight-4)/img.naturalHeight);img.style.width=img.naturalWidth*s+'px';img.style.height=img.naturalHeight*s+'px';render()}
@@ -96,7 +124,7 @@ function render(){applyZ();const it=P.items[ci],m=mode();document.querySelectorA
  if(m==='objects'){it.objects.forEach(o=>{const c=cls(L[o.id]);const e=document.createElement('div');e.className='mk'+(sel.has(o.id)?' sel':'');e.style.cssText='left:'+o.x*100+'%;top:'+o.y*100+'%;width:'+16*sc+'px;height:'+16*sc+'px;border-width:'+2*sc+'px;background:'+(c?c.color:'rgba(255,255,255,.15)');lay.appendChild(e)})}
  if(m==='boxes'){(BX[it.id]||[]).forEach(b=>{const c=cls(b.k),e=document.createElement('div');e.className='bx';e.style.cssText='left:'+b.x0*100+'%;top:'+b.y0*100+'%;width:'+(b.x1-b.x0)*100+'%;height:'+(b.y1-b.y0)*100+'%;border-color:'+(c?c.color:'#fff')+';border-width:'+2*sc+'px';lay.appendChild(e)})}});
  const st=stats();$('pgl').textContent=m==='points'?'Checked':m==='outlines'?'Items edited':'Labelled';if(m==='outlines'){const o=outlines(it).find(q=>q.id===osel),a=o&&areaOf(o,it);$('sub').textContent=(o?o.id+', '+(cls(o.k)||{name:'?'}).name+(a?', '+a.toFixed(1)+' m\u00b2':''):outlines(it).length+' outlines')}if(m==='points'){const o=it.objects[pi];st.done=P.items.reduce((a,x)=>a+x.objects.filter(q=>CK[q.id]).length,0);$('sub').textContent='point '+(pi+1)+' of '+it.objects.length+': '+(CK[o.id]?'checked: ':P.prelabels?'proposed: ':'answer: ')+(cls(L[o.id])||{name:'none'}).name}$('pg').style.width=100*st.done/Math.max(st.total,1)+'%';$('pgt').textContent=st.done+' of '+st.total;$('cnt').innerHTML=P.classes.map(c=>'<div class="row"><span><span class="sw" style="background:'+c.color+';display:inline-block;margin-right:6px"></span>'+c.name+'</span><b>'+(st.c[c.k]||0)+'</b></div>').join('');renderCls();renderList()}
-function paintLayer(p,lay,it){const img=p.querySelector('img');if(!img.naturalWidth)return;let cv=lay.querySelector('canvas');if(!cv){cv=document.createElement('canvas');cv.className='pc';cv.width=img.naturalWidth*4;cv.height=img.naturalHeight*4;lay.appendChild(cv)}
+function paintLayer(p,lay,it){const img=p.querySelector('img');if(!img.naturalWidth)return;let cv=lay.querySelector('canvas');if(!cv){cv=document.createElement('canvas');cv.className='pc';const f=Math.min(4,4096/Math.max(img.naturalWidth,img.naturalHeight));cv.width=img.naturalWidth*f;cv.height=img.naturalHeight*f;lay.appendChild(cv)}
  const g=cv.getContext('2d'),W=cv.width,H=cv.height;g.clearRect(0,0,W,H);g.lineCap=g.lineJoin='round';(PT[it.id]||[]).forEach(t=>{g.globalCompositeOperation=t.k==='erase'?'destination-out':'source-over';g.strokeStyle=t.k==='erase'?'#000':(cls(t.k)||{color:'#fff'}).color;g.lineWidth=2*t.r*W;g.beginPath();t.pts.forEach((q,j)=>g[j?'lineTo':'moveTo'](q[0]*W,q[1]*H));if(t.pts.length===1)g.lineTo(t.pts[0][0]*W+.01,t.pts[0][1]*H);g.stroke()})}
 function repaint(){const it=P.items[ci];document.querySelectorAll('.pn').forEach(p=>paintLayer(p,p.querySelector('.lay'),it))}
 // outlines: polygons stored as fractions of the image; a project may supply starting outlines and gsd (metres per image pixel)
@@ -148,7 +176,7 @@ function wire(){const pns=[...document.querySelectorAll('.pn')];let drag=null,pa
   if(m==='objects'){if(!d.add)sel=new Set();if(d.moved){it.objects.forEach(o=>{if(o.x>=x0&&o.x<=x1&&o.y>=y0&&o.y<=y1)sel.add(o.id)})}else{let best=null,bd=0.03/Z.z+0.01;it.objects.forEach(o=>{const dd=Math.hypot(o.x-d.x0,o.y-d.y0);if(dd<bd){bd=dd;best=o}});if(best){if(sel.has(best.id)&&d.add)sel.delete(best.id);else sel.add(best.id)}}render()}
   else if(m==='boxes'&&d.moved){push();(BX[it.id]=BX[it.id]||[]).push({k:cur,x0:+x0.toFixed(4),y0:+y0.toFixed(4),x1:+x1.toFixed(4),y1:+y1.toFixed(4)});save();render()}};
 }
-document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.code==='Space'){space=true;e.preventDefault();return}const k=e.key;const c=P.classes.find(c=>c.key===k);
+document.addEventListener('keydown',e=>{if($('dlg').style.display==='flex'||$('welcome').style.display==='flex'){if(e.key==='Escape')$('dlg').style.display=$('welcome').style.display='none';return}if(e.target.tagName==='INPUT')return;if(e.code==='Space'){space=true;e.preventDefault();return}const k=e.key;const c=P.classes.find(c=>c.key===k);
  if(mode()==='outlines'&&!e.ctrlKey&&!e.metaKey){const l=k.toLowerCase();if(l==='v')return setTool('select');if(l==='c')return setTool('circle');if(l==='n')return setTool('draw');
   if(k==='Enter'){e.preventDefault();if(draft.length){finishDraft();return}}
   if(k==='Escape'){draft=[];osel=null;render();return}
@@ -177,6 +205,34 @@ $('bOpen').onclick=()=>$('fOpen').click();$('fOpen').onchange=async e=>{await in
 async function ingest(fs){let j=null;for(const f of fs){if(/\.json$/i.test(f.name))j=JSON.parse(await f.text());else files[f.name]=URL.createObjectURL(f)}if(j)setProject(j,j.id||'local')}
 window.addEventListener('dragover',e=>{e.preventDefault();$('drop').style.display='flex'});window.addEventListener('dragleave',e=>{if(e.target===$('drop'))$('drop').style.display='none'});window.addEventListener('drop',async e=>{e.preventDefault();$('drop').style.display='none';await ingest([...e.dataTransfer.files])});
 window.addEventListener('resize',()=>document.querySelectorAll('.pn').forEach(fit));
+const HOW={item:'Press a class (or its number key) to grade this image. It moves to the next one by itself.',
+ objects:'Drag a box over the points, then press a class. A selects all, Esc clears.',
+ boxes:'Pick a class, then drag a box on the image. Delete removes the last box. Wheel zooms.',
+ paint:'Pick a class, then drag to paint examples. E erases, [ and ] change the brush. Wheel zooms.',
+ points:'Press the class of the ringed point. Enter keeps the answer shown.',
+ outlines:'Choose Circle and drag from a centre, or Outline and click the corners then press Enter. Select lets you fix or delete. Wheel zooms, right-drag moves.'};
+const PALETTE=['#ffe600','#ff5a36','#00e5ff','#ff2fd0','#4cc38a','#ffffff','#8a7fff','#f0a15e','#8a7f72'];
+let task='item';
+function classRow(name,color){const n=$('nCls').children.length;if(n>=9)return;const d=document.createElement('div');d.className='crow';d.innerHTML='<input type="color" value="'+(color||PALETTE[n])+'"><input type="text" placeholder="Class '+(n+1)+' name"><button class="btn" title="Remove">\u00d7</button>';d.querySelector('[type=text]').value=name||'';d.querySelector('button').onclick=()=>d.remove();$('nCls').appendChild(d)}
+function pickTask(m){task=m;document.querySelectorAll('#nTask .card').forEach(c=>c.classList.toggle('on',c.dataset.m===m));$('nGsd').style.display=m==='outlines'?'block':'none'}
+function openWizard(){let s={};try{s=JSON.parse(localStorage.getItem('geolabel:setup')||'{}')}catch(e){}
+ $('welcome').style.display='none';$('dlg').style.display='flex';$('nName').value=s.name||'';$('nCls').innerHTML='';(s.classes||[{},{}]).forEach(c=>classRow(c.name,c.color));pickTask(s.mode||'item');$('nPair').checked=!!s.pair;$('nBwrap').style.display=s.pair?'block':'none';$('nG').value=s.gsd||'';$('nA').value=$('nB').value='';
+ $('nErr').textContent=s.name?'To carry on with "'+s.name+'", choose the same images again.':''}
+function startProject(){const fail=m=>{$('nErr').textContent=m},byName=(a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true});
+ const name=$('nName').value.trim(),pair=$('nPair').checked,A=[...$('nA').files].sort(byName),B=pair?[...$('nB').files].sort(byName):[],gsd=parseFloat($('nG').value);
+ const classes=[...$('nCls').children].map(d=>({name:d.querySelector('[type=text]').value.trim(),color:d.querySelector('[type=color]').value})).filter(c=>c.name).map((c,i)=>({k:i,name:c.name,color:c.color,key:String(i+1)}));
+ if(!name)return fail('Give the project a name.');if(!classes.length)return fail('Name at least one class.');if(!A.length)return fail('Choose your images.');if(pair&&B.length!==A.length)return fail('Both sets need the same number of images.');
+ const seen={},items=A.map((f,i)=>{let id=f.name.replace(/\.[^.]+$/,'').replace(/,/g,'_');if(seen[id])id+='_'+(++seen[id]);else seen[id]=1;const images=[{label:pair?'Before':f.name,src:URL.createObjectURL(f)}];if(pair)images.push({label:'After',src:URL.createObjectURL(B[i])});return{id,images}});
+ const j={id:'my:'+name,mode:task,classes,items};if(task==='outlines'&&gsd>0)j.gsd=gsd;
+ try{localStorage.setItem('geolabel:setup',JSON.stringify({name,mode:task,classes,pair,gsd:$('nG').value}))}catch(e){}
+ let o=$('proj').querySelector('[data-mine]');if(!o){o=document.createElement('option');o.dataset.mine='1';o.value='';$('proj').appendChild(o)}o.textContent='My project: '+name;o.selected=true;
+ $('dlg').style.display='none';document.activeElement.blur();setProject(j,j.id)}
+$('bNew').onclick=$('wNew').onclick=openWizard;$('bHelp').onclick=()=>$('welcome').style.display='flex';
+$('wOpen').onclick=()=>{$('welcome').style.display='none';$('fOpen').click()};$('wDemo').onclick=()=>$('welcome').style.display='none';
+$('nCancel').onclick=()=>$('dlg').style.display='none';$('nStart').onclick=startProject;$('nAdd').onclick=()=>classRow();
+$('nPair').onchange=()=>$('nBwrap').style.display=$('nPair').checked?'block':'none';
+document.querySelectorAll('#nTask .card').forEach(c=>c.onclick=()=>pickTask(c.dataset.m));
+if(!location.search)$('welcome').style.display='flex';
 const q=new URLSearchParams(location.search);const start=q.get('p');if(start){$('proj').value=PROJECTS.find(p=>p[0].includes(start))[0]}
 openProject($('proj').value).then(()=>{if(q.get('mode')){$('mode').value=q.get('mode')}if(q.get('ci')){ci=+q.get('ci')}show();if(q.get('sel')==='all'){P.items[ci].objects.slice(0,P.items[ci].objects.length>>1).forEach(o=>sel.add(o.id));render()}if(q.get('z')){Z={z:+q.get('z'),x:-(+q.get('zx')||0),y:-(+q.get('zy')||0)};applyZ();render()}});
 </script></body></html>

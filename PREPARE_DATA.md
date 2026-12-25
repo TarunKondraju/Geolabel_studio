@@ -1,5 +1,7 @@
 # Preparing your own data
 
+**Most of the time you need nothing from this page:** open `index.html`, press **Label my images**, and choose your JPG or PNG images. Use the script below for GeoTIFF orthomosaics that need cutting into tiles, hidden file names, or draft answers.
+
 `prep_geolabel.py` turns images into a folder that GeoLabel Studio can open: JPG images (large ones cut into tiles) and a project file. It needs Python with Pillow (`pip install pillow`).
 
 ```
