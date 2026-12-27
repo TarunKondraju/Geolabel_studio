@@ -21,3 +21,15 @@ Add `"prelabels": {"<point id>": <class k>}` to a points project to show a propo
 - Export JSON also carries `strokes`. Import accepts both CSV and JSON.
 
 Demo projects: `projects/demo_paint.json`, `projects/demo_points.json` (synthetic images).
+
+## Training from paint strokes
+
+```
+python train_paint.py water.json water_labels.csv --out results
+```
+
+`train_paint.py` trains a random forest on the painted pixels (colour, hue, saturation, brightness and local roughness), prints how often each class is recognised on images left out of training, and writes one overlay per image plus `model.joblib`.
+
+## Opening your own project from a link
+
+Serve the folder and open `index.html?project=water.json`. The file must be on the same site as the page.

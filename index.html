@@ -234,5 +234,8 @@ $('nPair').onchange=()=>$('nBwrap').style.display=$('nPair').checked?'block':'no
 document.querySelectorAll('#nTask .card').forEach(c=>c.onclick=()=>pickTask(c.dataset.m));
 if(!location.search)$('welcome').style.display='flex';
 const q=new URLSearchParams(location.search);const start=q.get('p');if(start){$('proj').value=PROJECTS.find(p=>p[0].includes(start))[0]}
-openProject($('proj').value).then(()=>{if(q.get('mode')){$('mode').value=q.get('mode')}if(q.get('ci')){ci=+q.get('ci')}show();if(q.get('sel')==='all'){P.items[ci].objects.slice(0,P.items[ci].objects.length>>1).forEach(o=>sel.add(o.id));render()}if(q.get('z')){Z={z:+q.get('z'),x:-(+q.get('zx')||0),y:-(+q.get('zy')||0)};applyZ();render()}});
+// ?project=file.json opens your own project; same-site files only, because a manifest is trusted content
+let mine=q.get('project');if(mine&&new URL(mine,location.href).origin!==location.origin)mine=null;
+if(mine){const o=document.createElement('option');o.value=mine;o.textContent='My project: '+mine.split('/').pop();o.selected=true;$('proj').appendChild(o)}
+openProject($('proj').value).then(()=>{if(!P)return;if(q.get('mode')){$('mode').value=q.get('mode')}if(q.get('ci')){ci=+q.get('ci')}show();if(q.get('sel')==='all'){P.items[ci].objects.slice(0,P.items[ci].objects.length>>1).forEach(o=>sel.add(o.id));render()}if(q.get('z')){Z={z:+q.get('z'),x:-(+q.get('zx')||0),y:-(+q.get('zy')||0)};applyZ();render()}});
 </script></body></html>
